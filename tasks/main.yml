@@ -1,0 +1,12 @@
+---
+- name: Handle installation for Debian
+  ansible.builtin.import_tasks: debian.yml
+  when: ansible_facts['os_family']|lower == 'debian'
+  tags:
+    - sshpass
+
+- name: Handle installation for Arch Linux
+  ansible.builtin.import_tasks: archlinux.yml
+  when: ansible_facts['os_family']|lower == 'archlinux'
+  tags:
+    - sshpass
